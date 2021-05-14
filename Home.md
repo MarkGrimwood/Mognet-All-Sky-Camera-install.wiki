@@ -1,14 +1,28 @@
 Welcome to the Mognet-All-Sky-Camera-install wiki!
 
 # What is an All Sky Camera?
+An all sky camera is designed to point at the sky and take images at specified periods for capturing cloud cover, cloud types, and to show if the night skies are clear enough for astronomy. 
+
 # What it is Not
+It can't really be used as CCTV or a trail cam. There are other Raspberry Pi applications that are more suitable for those roles. Take a look at [MotionEyeOS](https://github.com/ccrisan/motioneyeos/wiki) for a lightweight CCTV application
+ 
 # Why Use This One?
+It's simple, basic and cheap. The code is written to be run on a minimal installation, and a Pi Zero copes with it quite happily
+
 # Parts Required
-# Focusing the Camera
+Note: I'm in the UK, so these are local links. If you are outside the UK then you may have a more local supplier. Or there's Amazon  
+* A Raspberry Pi Zero W (or WH) like this: https://thepihut.com/collections/raspberry-pi/products/raspberry-pi-zero-wh-with-pre-soldered-header
+* A Raspberry Pi V2 camera module. It doesn't matter if it has the IR filter or not https://thepihut.com/collections/raspberry-pi-camera/products/raspberry-pi-noir-camera-module
+* A suitable wide angle lens e.g. https://thepihut.com/collections/raspberry-pi-camera-lenses/products/m12-lens-180-degree-fisheye-1-2-5-optical-format-1-7mm-focal-length
+* A power supply for the Pi
+* A memory card. This needs to be a fast transfer one suitable for video or CCTV capture and ideally 16 or 32Gb in size. My 64Gb card currently holds seven weeks worth of captures!
+* A clear CCTV dome and housing
+
 # How to Install
+I have tried to make the install as simple as possible
+
 ## Installation Instructions
 
-I've tried to make these as simple as possible:  
 `wget https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/archive/refs/heads/main.zip`  
 `unzip main.zip`  
 `cd Mognet-All-Sky-Camera-install-main/`  
@@ -16,6 +30,9 @@ I've tried to make these as simple as possible:
 `./autodeploy  `
 
 ## Alternative Installation Instructions
+## Focusing the Camera
+I found some [instructions on Medium](https://medium.com/home-wireless/headless-streaming-video-with-the-raspberry-pi-zero-w-and-raspberry-pi-camera-38bef1968e1) that work. Scroll down to the section Install UV4L and WebRTC and work from that short section
+
 # Updating
 ## Updating the Code
 ## Updating GPS Coordinates
