@@ -1,5 +1,3 @@
-Welcome to the Mognet-All-Sky-Camera-install wiki!
-
 # What is an All Sky Camera?
 An all sky camera is designed to point at the sky and take images at specified periods for capturing cloud cover, cloud types, and to show if the night skies are clear enough for astronomy. 
 
@@ -7,7 +5,7 @@ An all sky camera is designed to point at the sky and take images at specified p
 It can't really be used as CCTV or a trail cam. There are other Raspberry Pi applications that are more suitable for those roles. Take a look at [MotionEyeOS](https://github.com/ccrisan/motioneyeos/wiki) for a lightweight CCTV application
  
 # Why Use This One?
-It's simple, basic and cheap. The code is written to be run on a minimal installation, and a Pi Zero copes with it quite happily
+It's simple, basic and cheap. The code is written to be run on a minimal installation, and a Pi Zero copes with it quite happily. The idea is that if it gets accidentally broken, stolen, or suffers a weather related failure then it doesn't cost too much to fix or replace. I think the whole thing can be made for around £60
 
 # Parts Required
 Note: I'm in the UK, so these are local links. If you are outside the UK then you may have a more local supplier. Or there's Amazon  
@@ -42,3 +40,4 @@ I found some [instructions on Medium](https://medium.com/home-wireless/headless-
 # Known issues
 # The future
 # Why Mognet?
+I'm a cat magnet. Literally! I also joined [Stargazer's Lounge](https://stargazerslounge.com/) the day I realised that I'd been adopted by another cat
