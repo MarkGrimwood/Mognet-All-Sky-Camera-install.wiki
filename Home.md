@@ -10,7 +10,7 @@ It's simple, basic and cheap. The code has been written to be run on a minimal i
 # Parts Required
 Note: I'm in the UK, so these are local links. If you are outside the UK then you may have a more local supplier. Or there's Amazon  
 * A Raspberry Pi Zero W (or WH) like this: https://thepihut.com/collections/raspberry-pi/products/raspberry-pi-zero-wh-with-pre-soldered-header It doesn't have to be the Zero specifically as any model Pi should work, with the exception of the Pico and Compute modules
-* A Raspberry Pi V2 camera module. It doesn't matter if it has the IR filter or not https://thepihut.com/collections/raspberry-pi-camera/products/raspberry-pi-noir-camera-module The earlier models and some of the alternatives will also work but they won't be as sensitive. As long as the camera can be driven by raspistill it will work. Webcams are not generally suitable as they need to be called by fswebcam instead.
+* A Raspberry Pi V2 camera module. It doesn't matter if it has the IR filter or not https://thepihut.com/collections/raspberry-pi-camera/products/raspberry-pi-noir-camera-module The earlier models and some of the alternatives will also work but they won't be as sensitive. As long as the camera can be driven by raspistill it will work. Webcams are not generally suitable as they need to be called by fswebcam instead (although I might make this an option in the future if I can get it working nicely)
 * A suitable wide angle lens e.g. https://thepihut.com/collections/raspberry-pi-camera-lenses/products/m12-lens-180-degree-fisheye-1-2-5-optical-format-1-7mm-focal-length
 * A power supply for the Pi
 * A suitable memory card. This needs to be a fast transfer one suitable for video or CCTV capture and ideally 16 or 32Gb in size. A 16Gb card holds around ten days worth of captures, a 64Gb holds seven weeks worth!
@@ -22,7 +22,7 @@ Follow the standard setup instructions to install the latest version of Raspbian
 I have tried to make the install as simple as possible. The install script will even do the bug fix and security updates for the Pi. If you want you can still do that step manually using `sudo apt-get update` and then `sudo apt-get upgrade`
 
 ## Installation Instructions
-I have been testing any running mine headless (i.e. remote access via command line) to install and modify. For installation this way, ssh onto the Pi and use the following commands for set up:  
+I have been testing and running mine headless (i.e. remote access via command line) to install and modify. For installation this way, ssh onto the Pi and use the following commands for set up:  
 `wget https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/archive/refs/heads/main.zip`  
 `unzip main.zip`  
 `cd Mognet-All-Sky-Camera-install-main/`  
@@ -57,19 +57,22 @@ In the directory `/home/pi/Mognet-All-Sky-Camera` there is a script called `gpsu
 The code has been created to capture an image once per minute during the day and once every two minutes at night. It takes longer to capture an image at night, not just because a ten second exposure is needed to capture low luminance objects, but because raspistill seems to need a lot of extra time. The image capture timing is driven from a cron job that is set up in `mgasc.sh`. This cron job is also set to trigger the `dailyupdate.sh` script every day at noon.    
 
 ## Back end
-TODO  
+All the back end scripts are written in Bash as they set things up, initialise the cron job, handle files and call other programs  
 
 ### mgasc.sh
-TODO  
+This script calls sunwait to ascertain the video start times, sets out the capture schedule and initialises the cron job. It produces the files `daily` which is passed to the web code, `daily_times.txt` which is only for internal information, and `mgasccron` for setting up the cron job  
+From this script the timing of the captures can be adjusted in values `ShotD` and `ShotN`. These are already set at the minimum values for the most frequent capture
 
 ### dailyupdate.sh
-TODO  
+This is a simple script that calls `mgasc.sh` at noon every day to regenerate the timings, and to also perform the security and bug fix updates to Raspbian. It produces the `update.log` file to report on these updates
 
 ### capture.sh
-TODO  
+The main image capture script. It is called by the cron job with a parameter of either day or night and will use raspistill to capture the image, and then adds the informational text to the image using imagemagick, creates a thumbnail image for the front end display, and then concatenates the image onto the current movie using ffmpeg before copying or moving everything across to the web directories  
 
-### movie.sh
-TODO  
+The raspistill commands can be adjusted here if necessary (and see the caveat in the `update` script)
+
+### newmovie.sh
+This script is run at the start of every capture period. It archives the last equivalent period (day or night) into the history directory in the web directory, and then creates a new directory, the `info` file within it containing the start date and time (in Unix timestamp format), and initialises the movie. Like `capture.sh` it takes a parameter of either day or night and uses raspistill to capture the initial image, which can be adjusted  
 
 ## Front end
 TODO  
@@ -78,6 +81,7 @@ TODO
 There are a few known issues. Some of these will hopefully be fixed in the next version
 * Sometimes the live display gets corrupted. This only seems to affect the live display and doesn't appear on the saved images or videos. I suspect it's a timing thing when adding text to the image in some PHP code
 * Downloading the current video sometimes gets interrupted. This is due to the back end code overwriting the video file while it's still in use. I'm sure it's fixable but I don't yet know how exactly (I assume that the OS or lighttpd can report that the file is in use even if set to read only, and then I could create something to overwrite when free)
+* Fix archiving of empty periods. On install the script creates both day and night periods and movies, and then starts adding to whichever one is appropriate as determined by the cron job. But when transitioning to the next period it will automatically archive what it finds there, and first time through it will only be the info file and the initial mp4 file
 
 # The future
 There are always improvements that could be made and defects to be fixed. I have few planned  
@@ -85,6 +89,8 @@ There are always improvements that could be made and defects to be fixed. I have
 * Revisit the timing setup script. I don't know how well it will work for locations close to the polar circles towards midsummer and midwinter, and for inside the polar circles at those times I haven't written anything yet. I think there may be a better way to do it than what I've done for this version
 * Fix the historic image navigation. At the moment it's not possible to see if it's fetching the next picture or not
 * Fix the image list display so that it only recall the thumbnails for the areas of screen seen and not attempt the whole lot at once
+* Make webcam usage an option too...
+* ...which means I should also create a common file that `capture.sh` and `newmovie.sh` can use for the capture command so that things only need to be changed in one place
 
 # Why Mognet?
-I'm a cat magnet. Literally! I also joined [Stargazer's Lounge](https://stargazerslounge.com/) the day I realised that I'd been adopted by another cat
+I'm a cat magnet. Literally! (TODO - photo of me being a cat magnet) I also joined [Stargazer's Lounge](https://stargazerslounge.com/) the day I realised that I'd been adopted by another cat
