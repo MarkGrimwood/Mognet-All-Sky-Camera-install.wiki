@@ -10,16 +10,27 @@ It's simple, basic and cheap. The code has been written to be run on a minimal i
 # Parts Required
 Note: I'm in the UK, so these are local links. If you are outside the UK then you may have a more local supplier. Or there's Amazon  
 * A Raspberry Pi Zero W (or WH) like this: https://thepihut.com/collections/raspberry-pi/products/raspberry-pi-zero-wh-with-pre-soldered-header It doesn't have to be the Zero specifically as any model Pi should work, with the exception of the Pico and Compute modules
-* A Raspberry Pi V2 camera module. It doesn't matter if it has the IR filter or not https://thepihut.com/collections/raspberry-pi-camera/products/raspberry-pi-noir-camera-module The earlier models and some of the alternatives will also work but they won't be as sensitive. As long as the camera can be driven by raspistill it will work. Webcams are not generally suitable as they need to be called by fswebcam instead (although I might make this an option in the future if I can get it working nicely)
+* A Raspberry Pi V2 camera module https://thepihut.com/collections/raspberry-pi-camera/products/raspberry-pi-noir-camera-module It doesn't matter if it has the IR filter or not. The earlier models and some of the alternatives will also work but they won't be as sensitive. As long as the camera can be driven by raspistill it will work. The Pi HQ will also work with it. Webcams are not generally suitable as they need to be called by fswebcam instead (although I might make this an option in the future if I can get it working nicely)
 * A suitable wide angle lens e.g. https://thepihut.com/collections/raspberry-pi-camera-lenses/products/m12-lens-180-degree-fisheye-1-2-5-optical-format-1-7mm-focal-length
 * A power supply for the Pi
 * A suitable memory card. This needs to be a fast transfer one suitable for video or CCTV capture and ideally 16 or 32Gb in size. A 16Gb card holds around ten days worth of captures, a 64Gb holds seven weeks worth!
 * A clear CCTV dome and housing
 
 # How to Install
-Follow the standard setup instructions to install the latest version of Raspbian on your memory card, and set it up for wifi and ssh. A quick internet search will find instructions for your particular model of RPi.  
 
-I have tried to make the install as simple as possible. The install script will even do the bug fix and security updates for the Pi. If you want you can still do that step manually using `sudo apt-get update` and then `sudo apt-get upgrade`
+I have tried to make the install as simple as possible. The install script will even do the bug fix and security updates for the Pi. If you want you can still do that step manually using `sudo apt-get update` and then `sudo apt-get upgrade`. There are a couple of manual steps that I've not been able to automate, and these are detailed below  
+
+## Before installation
+Follow the standard setup instructions to install the latest version of Raspbian on your memory card, and set it up for wifi and ssh. A quick internet search will find instructions for your particular model of RPi  
+
+First up configure the Pi for camera use, set the host name, and change the password
+Enter sudo raspi-config at the prompt
+* Go to System Options->Hostname and give it the name you want your pi to be known as
+* Now go to System Options->Password and change the password away from the default. Make sure it's something you can remember
+* And then enable the camera in Interface Options->Camera
+Select Finish, and reboot the RPi if required  
+
+You will need to know your latitude and longitude. An approximate location is fine as this information is only used for timings of sunrise, sunset etc. The values are entered separately in decimal format with the N/S and E/W indicators. Those values will be truncated to two decimal points, so a precise location of [52.202175N, 0.128179E](https://en.wikipedia.org/wiki/Reality_Checkpoint) will become 52.20N and 0.12E  
 
 ## Installation Instructions
 I have been testing and running mine headless (i.e. remote access via command line) to install and modify. For installation this way, ssh onto the Pi and use the following commands for set up:  
@@ -32,7 +43,9 @@ I have been testing and running mine headless (i.e. remote access via command li
 ## Alternative Installation Instructions
 Sometimes the above installation instructions fail. On one occasion ffmpeg failed to install for no obvious reason, so I just run the autodeploy script again and it installed second time with no problem  
 
-One early user couldn't unzip the downloaded file using the unzip command, so they downloaded it onto a PC, unzipped it there, and then transferred it via a memory stick  
+One early user couldn't unzip the downloaded file using the unzip command, so they downloaded it onto a PC, unzipped it there, and then transferred it via a memory stick, after which they continued with the autodeploy  
+
+Another method after unzipping on a PC is to transfer the files using [WinSCP](https://winscp.net/eng/index.php) and then deploy it  
 
 If you are running the GUI version of Rasbian, then it is ok to download, extract, and execute the code that way. Just remember to execute it in the terminal so that the setup questions can be answered
 
@@ -72,10 +85,31 @@ The main image capture script. It is called by the cron job with a parameter of 
 The raspistill commands can be adjusted here if necessary (and see the caveat in the `update` script)
 
 ### newmovie.sh
-This script is run at the start of every capture period. It archives the last equivalent period (day or night) into the history directory in the web directory, and then creates a new directory, the `info` file within it containing the start date and time (in Unix timestamp format), and initialises the movie. Like `capture.sh` it takes a parameter of either day or night and uses raspistill to capture the initial image, which can be adjusted  
+This script is run at the start of every capture period. It checks the remaining space on the memory card and removes the oldest capture sets from the history until at least there is at least 2Gb of free space, archives the last equivalent period (day or night) into the history folder of the web directory, and then creates a new directory, the `info` file within it containing the start date and time (in Unix timestamp format), and initialises the movie. Like `capture.sh` it takes a parameter of either day or night and uses raspistill to capture the initial image, which can be adjusted  
 
 ## Front end
-TODO  
+### Home page
+A fairly minimal home page showing the complete history available in latest first order, links to the current and historic captures, sunrise and set times, and a brief About page  
+
+### Current View
+The latest image capture, tagged with sunrise and sunset times too  
+TODO - example night image  
+TODO - example day image  
+
+### Video
+Not so much a page as the video itself. I've written it so the link goes straight to the mp4 and the browser handles all the scaling  
+
+### Images
+A list of images for the period, along with file names and capture times  
+TODO - example image  
+
+### Image display
+
+### Sunrise, Sunset and Twilight Times
+A table of sunrise and set times, along with astronomical twilights and video start times, etc. Also included are links to [true sun times](https://www.timeanddate.com/sun/) and [Clear Outside Astronomy Weather Forecast](http://clearoutside.com) for your location based on the GPS coordinates provided  
+
+### About
+Just some basic information about the project  
 
 # Known issues
 There are a few known issues. Some of these will hopefully be fixed in the next version
