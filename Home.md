@@ -9,7 +9,7 @@ It's simple, basic and cheap. The code has been written to be run on a minimal i
 
 # Parts Required
 Note: I'm in the UK, so these are local links. If you are outside the UK then you may have a more local supplier. Or there's Amazon  
-* A Raspberry Pi Zero W (or WH) like this: https://thepihut.com/collections/raspberry-pi/products/raspberry-pi-zero-wh-with-pre-soldered-header It doesn't have to be the Zero specifically as any model Pi should work, with the exception of the Pico and Compute modules
+* A Raspberry Pi Zero W (or WH) like this: https://thepihut.com/collections/raspberry-pi/products/raspberry-pi-zero-wh-with-pre-soldered-header It doesn't have to be the Zero specifically as any model Pi should work, with the exception of the Pico and Compute modules. It does however need a method of network access, either wired or wireless
 * A Raspberry Pi V2 camera module https://thepihut.com/collections/raspberry-pi-camera/products/raspberry-pi-noir-camera-module It doesn't matter if it has the IR filter or not. The earlier models and some of the alternatives will also work but they won't be as sensitive. As long as the camera can be driven by raspistill it will work. The Pi HQ will also work with it. Webcams are not generally suitable as they need to be called by fswebcam instead (although I might make this an option in the future if I can get it working nicely)
 * A suitable wide angle lens e.g. https://thepihut.com/collections/raspberry-pi-camera-lenses/products/m12-lens-180-degree-fisheye-1-2-5-optical-format-1-7mm-focal-length
 * A power supply for the Pi
@@ -38,7 +38,9 @@ I have been testing and running mine headless (i.e. remote access via command li
 `unzip main.zip`  
 `cd Mognet-All-Sky-Camera-install-main/`  
 `chmod +x autodeploy`  
-`./autodeploy  `
+`./autodeploy  `  
+
+And that's it. It will now sit there and run quite happily without any additional maintenance (unless I've made an update that you want to add) Once the deployment script has completed it will give the URL for browser access to the front end, with the first proper image turning up on the current image page after a minute or two. It should also recover from power outages and router reboots, although for the latter it might take extra time to reconnect with the network  
 
 ## Alternative Installation Instructions
 Sometimes the above installation instructions fail. On one occasion ffmpeg failed to install for no obvious reason, so I just run the autodeploy script again and it installed second time with no problem  
@@ -120,7 +122,10 @@ There are a few known issues. Some of these will hopefully be fixed in the next 
 * Downloading the current video sometimes gets interrupted. This is due to the back end code overwriting the video file while it's still in use. I'm sure it's fixable but I don't yet know how exactly (I assume that the OS or lighttpd can report that the file is in use even if set to read only, and then I could create something to overwrite when free)
 * Fix archiving of empty periods. On install the script creates both day and night periods and movies, and then starts adding to whichever one is appropriate as determined by the cron job. But when transitioning to the next period it will automatically archive what it finds there, and first time through it will only be the info file and the initial mp4 file
 
-# The future
+# The History
+This project was originally written by Pete [https://github.com/rederikus/AllSky-Camera-Raspberry-Pi](https://github.com/rederikus/AllSky-Camera-Raspberry-Pi) and I only intended to add capture history to it. And fix a couple of timing defects. And make compiling the movie more efficient. Then when I realised I'd already rewritten a large part of it I went for code improvements and installation scripts, and anything else I could think of. Some of Pete's original code still remains in places  
+
+# The Future
 There are always improvements that could be made and defects to be fixed. I have few planned  
 * Air temperature sensor code. Pete's original version had that as an option and I didn't get round to buying the necessary sensor, so I disabled the code for now. 
 * Revisit the timing setup script. I don't know how well it will work for locations close to the polar circles towards midsummer and midwinter, and for inside the polar circles at those times I haven't written anything yet. I think there may be a better way to do it than what I've done for this version
@@ -128,6 +133,7 @@ There are always improvements that could be made and defects to be fixed. I have
 * Fix the image list display so that it only recalls the thumbnails for the areas of screen seen and not attempt the whole lot at once
 * Make webcam usage an option too...
 * ...which means I should also create a common file that `capture.sh` and `newmovie.sh` can use for the capture command so that things only need to be changed in one place
+* I might also add keograms if they don't make too much impact on a minimal installation
 
 # Why Mognet?
 I'm a cat magnet. Literally! (TODO - photo of me being a cat magnet) I also joined [Stargazer's Lounge](https://stargazerslounge.com/) the day I realised that I'd been adopted by another cat
