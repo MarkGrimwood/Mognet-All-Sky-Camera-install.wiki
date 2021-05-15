@@ -18,16 +18,16 @@ Note: I'm in the UK, so these are local links. If you are outside the UK then yo
 
 # How to Install
 
-I have tried to make the install as simple as possible. The install script will even do the bug fix and security updates for the Pi. If you want you can still do that step manually using `sudo apt-get update` and then `sudo apt-get upgrade`. There are a couple of manual steps that I've not been able to automate, and these are detailed below  
+I have tried to make the install as simple as possible. The install script will even do the bug fix and security updates for the Pi. If you want to do that step manually you can still do so using `sudo apt-get update` and then `sudo apt-get upgrade`. There are a couple of manual steps that I've not been able to automate, and these are detailed below  
 
 ## Before installation
 Follow the standard setup instructions to install the latest version of Raspbian on your memory card, and set it up for wifi and ssh. A quick internet search will find instructions for your particular model of RPi  
 
-First up configure the Pi for camera use, set the host name, and change the password
-Enter sudo raspi-config at the prompt
-* Go to System Options->Hostname and give it the name you want your pi to be known as
-* Now go to System Options->Password and change the password away from the default. Make sure it's something you can remember
-* And then enable the camera in Interface Options->Camera
+First up configure the Pi for camera use, set the host name, and change the password  
+Enter `sudo raspi-config` at the prompt
+* Go to `System Options -> Hostname` and give it the name you want your pi to be known as
+* Now go to `System Options -> Password` and change the password away from the default. Make sure it's something you can remember
+* And then enable the camera in `Interface Options -> Camera`
 Select Finish, and reboot the RPi if required  
 
 You will need to know your latitude and longitude. An approximate location is fine as this information is only used for timings of sunrise, sunset etc. The values are entered separately in decimal format with the N/S and E/W indicators. Those values will be truncated to two decimal points, so a precise location of [52.202175N, 0.128179E](https://en.wikipedia.org/wiki/Reality_Checkpoint) will become 52.20N and 0.12E  
@@ -56,7 +56,7 @@ I found some [instructions on Medium](https://medium.com/home-wireless/headless-
 I've added in some code for updates, as it's likely at some point they'll be needed
 
 ## Updating the Code
-Performing a code update is similar to an install. The code is downloaded as before, but a different script is run. This time it's `update` instead of `install`. The update script will overwrite the back end and front end code leaving the current and captured images intact  
+Performing a code update is similar to an install. The code is downloaded as before, but a different script is run. This time use the `update` script instead of `install`. The update script will overwrite the back end and front end code leaving the current and captured images intact. Note: Any customisations will be overwritten!  
 `wget https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/archive/refs/heads/main.zip`  
 `unzip main.zip`  
 `cd Mognet-All-Sky-Camera-install-main/`  
@@ -74,7 +74,7 @@ All the back end scripts are written in Bash as they set things up, initialise t
 
 ### mgasc.sh
 This script calls sunwait to ascertain the video start times, sets out the capture schedule and initialises the cron job. It produces the files `daily` which is passed to the web code, `daily_times.txt` which is only for internal information, and `mgasccron` for setting up the cron job  
-From this script the timing of the captures can be adjusted in values `ShotD` and `ShotN`. These are already set at the minimum values for the most frequent capture
+From this script the timing of the captures can be adjusted in values `ShotD` and `ShotN`. These are already set at the minimum values for the most frequent capture. After changing these timings the cron job needs to be regenerated. For this execute the script using the command `sudo ./mgasc.sh`  
 
 ### dailyupdate.sh
 This is a simple script that calls `mgasc.sh` at noon every day to regenerate the timings, and to also perform the security and bug fix updates to Raspbian. It produces the `update.log` file to report on these updates
@@ -88,8 +88,11 @@ The raspistill commands can be adjusted here if necessary (and see the caveat in
 This script is run at the start of every capture period. It checks the remaining space on the memory card and removes the oldest capture sets from the history until at least there is at least 2Gb of free space, archives the last equivalent period (day or night) into the history folder of the web directory, and then creates a new directory, the `info` file within it containing the start date and time (in Unix timestamp format), and initialises the movie. Like `capture.sh` it takes a parameter of either day or night and uses raspistill to capture the initial image, which can be adjusted  
 
 ## Front end
+A quick note, JavaScript needs to be enabled in the browser for some bits of this to work  
+
 ### Home page
 A fairly minimal home page showing the complete history available in latest first order, links to the current and historic captures, sunrise and set times, and a brief About page  
+TODO - example home page image  
 
 ### Current View
 The latest image capture, tagged with sunrise and sunset times too  
@@ -106,7 +109,7 @@ TODO - example image
 ### Image display
 
 ### Sunrise, Sunset and Twilight Times
-A table of sunrise and set times, along with astronomical twilights and video start times, etc. Also included are links to [true sun times](https://www.timeanddate.com/sun/) and [Clear Outside Astronomy Weather Forecast](http://clearoutside.com) for your location based on the GPS coordinates provided  
+A table of sunrise and set times, along with astronomical twilights and video start times, etc. Also included are links to [true sun times](https://www.timeanddate.com/sun/) and [Clear Outside Astronomer's Weather Forecast](http://clearoutside.com) for your location based on the GPS coordinates provided  
 
 ### About
 Just some basic information about the project  
@@ -122,7 +125,7 @@ There are always improvements that could be made and defects to be fixed. I have
 * Air temperature sensor code. Pete's original version had that as an option and I didn't get round to buying the necessary sensor, so I disabled the code for now. 
 * Revisit the timing setup script. I don't know how well it will work for locations close to the polar circles towards midsummer and midwinter, and for inside the polar circles at those times I haven't written anything yet. I think there may be a better way to do it than what I've done for this version
 * Fix the historic image navigation. At the moment it's not possible to see if it's fetching the next picture or not
-* Fix the image list display so that it only recall the thumbnails for the areas of screen seen and not attempt the whole lot at once
+* Fix the image list display so that it only recalls the thumbnails for the areas of screen seen and not attempt the whole lot at once
 * Make webcam usage an option too...
 * ...which means I should also create a common file that `capture.sh` and `newmovie.sh` can use for the capture command so that things only need to be changed in one place
 
