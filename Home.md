@@ -18,10 +18,10 @@ Note: I'm in the UK, so these are local links. If you are outside the UK then yo
 
 # How to Install
 
-I have tried to make the install as simple as possible. The install script will even do the bug fix and security updates for the Pi. If you want to do that step manually you can still do so using `sudo apt-get update` and then `sudo apt-get upgrade`. There are a couple of manual steps that I've not been able to automate, and these are detailed below  
+I have tried to make the install as simple as possible. There are a couple of manual steps that I've not been able to automate, and these are detailed below  
 
 ## Before installation
-Follow the standard setup instructions to install the latest version of Raspbian on your memory card, and set it up for wifi and ssh. A quick internet search will find instructions for your particular model of RPi  
+Follow the standard setup instructions to install the latest version of Raspbian on your memory card, and set it up for wifi and ssh. A quick internet search will find instructions for your particular model of RPi. Don't forget to do the [bug fix and security updates](https://www.raspberrypi.org/documentation/raspbian/updating.md)  
 
 First up configure the Pi for camera use, set the host name, and change the password  
 Enter `sudo raspi-config` at the prompt
@@ -79,7 +79,7 @@ This script calls sunwait to ascertain the video start times, sets out the captu
 From this script the timing of the captures can be adjusted in values `ShotD` and `ShotN`. These are already set at the minimum values for the most frequent capture. After changing these timings the cron job needs to be regenerated. For this execute the script using the command `sudo ./mgasc.sh`  
 
 ### dailyupdate.sh
-This is a simple script that calls `mgasc.sh` at noon every day to regenerate the timings, and to also perform the security and bug fix updates to Raspbian. It produces the `update.log` file to report on these updates
+This is a simple script that calls `mgasc.sh` at noon every day to regenerate the timings. It produces the `update.log` file to report on these updates
 
 ### capture.sh
 The main image capture script. It is called by the cron job with a parameter of either day or night and will use raspistill to capture the image, and then adds the informational text to the image using imagemagick, creates a thumbnail image for the front end display, and then concatenates the image onto the current movie using ffmpeg before copying or moving everything across to the web directories  
@@ -94,19 +94,21 @@ A quick note, JavaScript needs to be enabled in the browser for some bits of thi
 
 ### Home page
 A fairly minimal home page showing the complete history available in latest first order, links to the current and historic captures, sunrise and set times, and a brief About page  
-TODO - example home page image  
+![Example home page](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/MainPage.png)
 
 ### Current View
 The latest image capture, tagged with sunrise and sunset times too  
-TODO - example night image  
-TODO - example day image  
+Taken on a reasonably clear night  
+![Example night image](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/webcamnight1618173121.jpg)  
+Yours truly in the daytime  
+![Example daytime](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/webcamday1618761841%20small.jpg)
 
 ### Video
 Not so much a page as the video itself. I've written it so the link goes straight to the mp4 and the browser handles all the scaling  
 
 ### Images
 A list of images for the period, along with file names and capture times  
-TODO - example image  
+![Image list](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/ImageList.png)
 
 ### Image display
 
@@ -136,4 +138,6 @@ There are always improvements that could be made and defects to be fixed. I have
 * I might also add keograms if they don't make too much impact on a minimal installation
 
 # Why Mognet?
-I'm a cat magnet. Literally! (TODO - photo of me being a cat magnet) I also joined [Stargazer's Lounge](https://stargazerslounge.com/) the day I realised that I'd been adopted by another cat
+I'm a cat magnet. Literally! I joined [Stargazer's Lounge](https://stargazerslounge.com/) the day I realised that I'd been adopted by another cat
+
+![](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/IMG-20171110-WA0002%20small.jpeg)
