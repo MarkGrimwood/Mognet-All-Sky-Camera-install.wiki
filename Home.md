@@ -99,7 +99,7 @@ A fairly minimal home page showing the complete history available in latest firs
 ### Current View
 The latest image capture, tagged with sunrise and sunset times too  
 
-Taken on a reasonably clear night  
+Taken on a reasonably clear night. Pleiades can be seen in this  
 ![Example night image](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/webcamnight1618173121.jpg)  
 Yours truly in the daytime  
 ![Example daytime](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/webcamday1618761841%20small.jpg)
