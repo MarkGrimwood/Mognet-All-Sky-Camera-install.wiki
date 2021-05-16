@@ -21,10 +21,10 @@ Note: I'm in the UK, so these are local links. If you are outside the UK then yo
 I have tried to make the install as simple as possible. There are a couple of manual steps that I've not been able to automate, and these are detailed below  
 
 ## Before installation
-Follow the standard setup instructions to install the latest version of Raspbian on your memory card, and set it up for wifi and ssh. A quick internet search will find instructions for your particular model of RPi. Don't forget to do the [bug fix and security updates](https://www.raspberrypi.org/documentation/raspbian/updating.md)  
+Follow the standard setup instructions to install the latest version of Raspbian on your memory card, and set it up for [wifi](https://www.raspberrypi.org/documentation/configuration/wireless/) and [ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md). A quick internet search will find instructions for your particular model of RPi. Don't forget to do the [bug fix and security updates](https://www.raspberrypi.org/documentation/raspbian/updating.md)  
 
 First up configure the Pi for camera use, set the host name, and change the password  
-Enter `sudo raspi-config` at the prompt
+* Enter `sudo raspi-config` at the prompt
 * Go to `System Options -> Hostname` and give it the name you want your pi to be known as
 * Now go to `System Options -> Password` and change the password away from the default. Make sure it's something you can remember
 * And then enable the camera in `Interface Options -> Camera`
@@ -40,7 +40,7 @@ I have been testing and running mine headless (i.e. remote access via command li
 `chmod +x autodeploy`  
 `./autodeploy  `  
 
-And that's it. It will now sit there and run quite happily without any additional maintenance (unless I've made an update that you want to add) Once the deployment script has completed it will give the URL for browser access to the front end, with the first proper image turning up on the current image page after a minute or two. It should also recover from power outages and router reboots, although for the latter it might take extra time to reconnect with the network  
+And that's it. It will now sit there and run quite happily without any additional maintenance, unless I've made an update that you want to add. Once the deployment script has completed it will give the URL for browser access to the front end, with the first proper image turning up on the current image page after a minute or two. It should also recover from power outages and router reboots, although for the latter it might take extra time to reconnect with the network  
 
 ## Alternative Installation Instructions
 Sometimes the above installation instructions fail. On one occasion ffmpeg failed to install for no obvious reason, so I just run the autodeploy script again and it installed second time with no problem  
@@ -82,7 +82,7 @@ From this script the timing of the captures can be adjusted in values `ShotD` an
 This is a simple script that calls `mgasc.sh` at noon every day to regenerate the timings. It produces the `update.log` file to report on these updates
 
 ### capture.sh
-The main image capture script. It is called by the cron job with a parameter of either day or night and will use raspistill to capture the image, and then adds the informational text to the image using imagemagick, creates a thumbnail image for the front end display, and then concatenates the image onto the current movie using ffmpeg before copying or moving everything across to the web directories  
+The main image capture script. It is called by the cron job with a parameter of either day or night and will use raspistill to capture the image, and then adds the informational text to the image using imagemagick, creates a thumbnail image for the front end display, and then concatenates the image onto the current movie using ffmpeg before moving everything across to the web directories  
 
 The raspistill commands can be adjusted here if necessary (and see the caveat in the `update` script)
 
@@ -98,6 +98,7 @@ A fairly minimal home page showing the complete history available in latest firs
 
 ### Current View
 The latest image capture, tagged with sunrise and sunset times too  
+
 Taken on a reasonably clear night  
 ![Example night image](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/webcamnight1618173121.jpg)  
 Yours truly in the daytime  
@@ -111,6 +112,7 @@ A list of images for the period, along with file names and capture times
 ![Image list](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/ImageList.png)
 
 ### Image display
+Displays the archived images as linked to in the Images page. Left and right arrows can be clicked on to move backwards and forwards in time. This page needs fixing as it's not obvious if it's loading the next image or not.  
 
 ### Sunrise, Sunset and Twilight Times
 A table of sunrise and set times, along with astronomical twilights and video start times, etc. Also included are links to [true sun times](https://www.timeanddate.com/sun/) and [Clear Outside Astronomer's Weather Forecast](http://clearoutside.com) for your location based on the GPS coordinates provided  
