@@ -99,7 +99,7 @@ A fairly minimal home page showing the complete history available in latest firs
 ### Current View
 The latest image capture, tagged with sunrise and sunset times too  
 
-Taken on a reasonably clear night. Pleiades can be seen in this  
+Taken on a reasonably clear night through double glazing. Pleiades can be seen in this  
 ![Example night image](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/webcamnight1618173121.jpg)  
 Yours truly in the daytime  
 ![Example daytime](https://github.com/MarkGrimwood/Mognet-All-Sky-Camera-install/raw/main/example-images/webcamday1618761841%20small.jpg)
@@ -125,6 +125,7 @@ There are a few known issues. Some of these will hopefully be fixed in the next 
 * Sometimes the live display gets corrupted. This only seems to affect the live display and doesn't appear on the saved images or videos. I suspect it's a timing thing when adding text to the image in some PHP code
 * Downloading the current video sometimes gets interrupted. This is due to the back end code overwriting the video file while it's still in use. I'm sure it's fixable but I don't yet know how exactly (I assume that the OS or lighttpd can report that the file is in use even if set to read only, and then I could create something to overwrite when free)
 * Fix archiving of empty periods. On install the script creates both day and night periods and movies, and then starts adding to whichever one is appropriate as determined by the cron job. But when transitioning to the next period it will automatically archive what it finds there, and first time through it will only be the info file and the initial mp4 file
+* In very limited circumstances it is possible to corrupt the movie file. I think it was from powering off my test Pi while ffmpeg was still writing the output file. I need to make that bit more resilient  
 
 # The History
 This project was originally written by Pete [https://github.com/rederikus/AllSky-Camera-Raspberry-Pi](https://github.com/rederikus/AllSky-Camera-Raspberry-Pi) and I only intended to add capture history to it. And fix a couple of timing defects. And make compiling the movie more efficient. Then when I realised I'd already rewritten a large part of it I went for code improvements and installation scripts, and anything else I could think of. Some of Pete's original code still remains in places  
