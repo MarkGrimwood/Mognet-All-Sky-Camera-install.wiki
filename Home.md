@@ -30,6 +30,8 @@ First up configure the Pi for camera use, set the host name, and change the pass
 * And then enable the camera in `Interface Options -> Camera`
 Select Finish, and reboot the RPi if required  
 
+I've also [been advised](https://stargazerslounge.com/topic/376932-another-all-sky-camera/?do=findComment&comment=4090484) to install Hardware Watchdog on the RPi when running remotely and out of physical reach. I'm going to give it a try too. The installation instructions are here [https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/](https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/)
+
 You will need to know your latitude and longitude. An approximate location is fine as this information is only used for timings of sunrise, sunset etc. The values are entered separately in decimal format with the N/S and E/W indicators. Those values will be truncated to two decimal points, so a precise location of [52.202175N, 0.128179E](https://en.wikipedia.org/wiki/Reality_Checkpoint) will become 52.20N and 0.12E  
 
 ## Installation Instructions
@@ -124,7 +126,6 @@ Just some basic information about the project
 There are a few known issues. Some of these will hopefully be fixed in the next version
 * Sometimes the live display gets corrupted. This only seems to affect the live display and doesn't appear on the saved images or videos. I suspect it's a timing thing when adding text to the image in some PHP code
 * Downloading the current video sometimes gets interrupted. This is due to the back end code overwriting the video file while it's still in use. I'm sure it's fixable but I don't yet know how exactly (I assume that the OS or lighttpd can report that the file is in use even if set to read only, and then I could create something to overwrite when free)
-* Fix archiving of empty periods. On install the script creates both day and night periods and movies, and then starts adding to whichever one is appropriate as determined by the cron job. But when transitioning to the next period it will automatically archive what it finds there, and first time through it will only be the info file and the initial mp4 file
 * In very limited circumstances it is possible to corrupt the movie file. I think it was from powering off my test Pi while ffmpeg was still writing the output file. I need to make that bit more resilient  
 
 # The History
