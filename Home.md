@@ -71,7 +71,7 @@ Performing a code update is similar to an install. The code is downloaded as bef
 In the directory `/home/pi/Mognet-All-Sky-Camera` there is a script called `gpsupdate` that when run will request the new GPS location coordinates, and will recalculate the timings. To update them navigate to the directory, enter `chmod +x gpsupdate` and then `./gpsupdate`. The coordinate entry is the same as in the install.
 
 # How it works
-The code has been created to capture an image once per minute during the day and once every two minutes at night. It takes longer to capture an image at night, not just because a ten second exposure is needed to capture low luminance objects, but because raspistill seems to need a lot of extra time. The image capture timing is driven from a cron job that is set up in `mgasc.sh`. This cron job is also set to trigger the `dailyupdate.sh` script every day at noon.    
+The code has been created to capture an image once per minute both day and night. The image capture timing is driven from a cron job that is set up in `mgasc.sh`. This cron job is also set to trigger the `dailyupdate.sh` script every day at noon.    
 
 ## Back end
 All the back end scripts are written in Bash as they set things up, initialise the cron job, handle files and call other programs  
