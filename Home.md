@@ -11,7 +11,7 @@ It's simple, basic and cheap. The code has been written to be run on a minimal i
 Note: I'm in the UK, so these are local links. If you are outside the UK then you may have a more local supplier. Or there's Amazon  
 * A Raspberry Pi Zero W (or WH) like this: https://thepihut.com/collections/raspberry-pi/products/raspberry-pi-zero-wh-with-pre-soldered-header It doesn't have to be the Zero specifically as any model Pi should work, with the exception of the Pico and Compute modules. It does however need a method of network access, either wired or wireless
 * A Raspberry Pi V2 camera module https://thepihut.com/collections/raspberry-pi-camera/products/raspberry-pi-noir-camera-module It doesn't matter if it has the IR filter or not. The earlier models and some of the alternatives will also work but they won't be as sensitive. As long as the camera can be driven by raspistill it will work. The Pi HQ will also work with it. Webcams are not generally suitable as they need to be called by fswebcam instead (although I might make this an option in the future if I can get it working nicely)
-* A suitable wide angle lens e.g. https://thepihut.com/collections/raspberry-pi-camera-lenses/products/m12-lens-180-degree-fisheye-1-2-5-optical-format-1-7mm-focal-length
+* A suitable wide angle lens. I'm using https://thepihut.com/collections/raspberry-pi-camera-lenses/products/magnetic-fisheye-lens with a 3D printed case
 * A power supply for the Pi
 * A suitable memory card. This needs to be a fast transfer one suitable for video or CCTV capture and ideally 16 or 32Gb in size. A 16Gb card holds around ten days worth of captures, a 64Gb holds seven weeks worth!
 * A clear CCTV dome and housing
