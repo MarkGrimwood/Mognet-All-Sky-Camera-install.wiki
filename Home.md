@@ -54,7 +54,7 @@ Another method after unzipping on a PC is to transfer the files using [WinSCP](h
 If you are running the GUI version of Rasbian, then it is ok to download, extract, and execute the code that way. Just remember to execute it in the terminal so that the setup questions can be answered
 
 ## Focusing the Camera
-I found some [instructions on Medium](https://medium.com/home-wireless/headless-streaming-video-with-the-raspberry-pi-zero-w-and-raspberry-pi-camera-38bef1968e1) that work. Scroll down to the section Install UV4L and WebRTC and work from that short section (Note: These instructions don't seems to get updated often, so also look at https://www.linux-projects.org/uv4l/installation/ ) 
+I found some [instructions on Medium](https://medium.com/home-wireless/headless-streaming-video-with-the-raspberry-pi-zero-w-and-raspberry-pi-camera-38bef1968e1) that work. Scroll down to the section Install UV4L and WebRTC and work from that short section (Note: These instructions don't seems to get updated often, so also look at https://www.linux-projects.org/uv4l/installation/ ) After using WebRTC you'll need to reboot the Pi to clear the processes that it used otherwise the all sky camera won't work. It doesn't like two processes trying to access the camera module at once
 
 # Updating
 I've added in some code for updates, as it's likely at some point they'll be needed
