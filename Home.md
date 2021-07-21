@@ -42,6 +42,11 @@ I have been testing and running mine headless (i.e. remote access via command li
 `chmod +x autodeploy`  
 `./autodeploy  `  
 
+The autodeploy script will ask for the GPS coordinates as mentioned above. Once the install is done there's a little bit of cleaning up to do  
+`cd ~/`  
+`rm -r Mognet-All-Sky-Camera-install-main/`  
+`rm main.zip`  
+
 And that's it. It will now sit there and run quite happily without any additional maintenance, unless I've made an update that you want to add. Once the deployment script has completed it will give the URL for browser access to the front end, with the first proper image turning up on the current image page after a minute or two. It should also recover from power outages and router reboots, although for the latter it might take extra time to reconnect with the network  
 
 ## Alternative Installation Instructions
@@ -66,6 +71,11 @@ Performing a code update is similar to an install. The code is downloaded as bef
 `cd Mognet-All-Sky-Camera-install-main/`  
 `chmod +x update`  
 `./update`  
+
+And after the update, a little bit of cleaning up  
+`cd ~/`  
+`rm -r Mognet-All-Sky-Camera-install-main/`  
+`rm main.zip`  
 
 ## Updating GPS Coordinates
 In the directory `/home/pi/Mognet-All-Sky-Camera` there is a script called `gpsupdate` that when run will request the new GPS location coordinates, and will recalculate the timings. To update them navigate to the directory, enter `chmod +x gpsupdate` and then `./gpsupdate`. The coordinate entry is the same as in the install.
