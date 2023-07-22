@@ -21,7 +21,9 @@ Note: I'm in the UK, so these are local links. If you are outside the UK then yo
 I have tried to make the install as simple as possible. There are a couple of manual steps that I've not been able to automate, and these are detailed below  
 
 ## Before installation
-Follow the standard setup instructions to install the latest version of Raspbian on your memory card, and set it up for [wifi](https://www.raspberrypi.org/documentation/configuration/wireless/) and [ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md). A quick internet search will find instructions for your particular model of RPi. Don't forget to do the [bug fix and security updates](https://www.raspberrypi.org/documentation/raspbian/updating.md)  
+Follow the standard setup instructions to install the Legacy (Buster) version of Raspbian on your memory card, and set it up for [wifi](https://www.raspberrypi.org/documentation/configuration/wireless/) and [ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md). A quick internet search will find instructions for your particular model of RPi. Don't forget to do the [bug fix and security updates](https://www.raspberrypi.org/documentation/raspbian/updating.md)  
+
+Note: The code uses Raspistill, which has been removed from Raspbian in the latest versions, hence the need to use an older version of Raspbian. I need to look at a fix for this so the latest versions of Raspbian can be used.
 
 First up configure the Pi for camera use, set the host name, and change the password  
 * Enter `sudo raspi-config` at the prompt
